@@ -92,9 +92,35 @@ st.markdown(f"""
 # Predeiction
 st.markdown('<div clas="card">',unsafe_allow_html=True)
 st.subheader("Predict Tip Amount")
+# Input method
+input_mode = st.radio(
+    "Choose input method",
+    ["Slider", "Manual Input"],
+    horizontal=True
+)
 
-bill=st.slider("Total Bill ($)",float(df.total_bill.min()),float(df.total_bill.max()),30.0)
-tip= model.predict(scaler.transform([[bill]]))[0]
+if input_mode == "Slider":
+    bill = st.slider(
+        "Total Bill ($)",
+        float(df.total_bill.min()),
+        float(df.total_bill.max()),
+        30.0
+    )
+else:
+    bill = st.number_input(
+        "Enter Total Bill ($)",
+        min_value=float(df.total_bill.min()),
+        max_value=float(df.total_bill.max()),
+        value=30.0
+    )
 
-st.markdown(f'<div class="prediction-box">Predicted Tip : $ {tip:.2f}</div',unsafe_allow_html=True)
-st.markdown('</div>',unsafe_allow_html=True)
+# Prediction
+bill_scaled = scaler.transform([[bill]])
+tip = model.predict(bill_scaled)[0]
+
+st.markdown(
+    f'<div class="prediction-box">Predicted Tip : $ {tip:.2f}</div>',
+    unsafe_allow_html=True
+)
+
+st.markdown('</div>', unsafe_allow_html=True)
