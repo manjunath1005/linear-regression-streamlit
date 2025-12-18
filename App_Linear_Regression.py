@@ -90,7 +90,7 @@ st.markdown(f"""
 """,unsafe_allow_html=True)
 
 # Predeiction
-st.markdown('<div clas="card">',unsafe_allow_html=True)
+st.markdown('<div>',unsafe_allow_html=True)
 st.subheader("Predict Tip Amount")
 # Input method
 input_mode = st.radio(
@@ -124,3 +124,4 @@ st.markdown(
 )
 
 st.markdown('</div>', unsafe_allow_html=True)
+
